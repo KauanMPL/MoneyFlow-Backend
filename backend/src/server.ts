@@ -1,15 +1,27 @@
-import cors from "cors";
+
 import "dotenv/config";
+
+import cors from "cors";
 import express from "express";
-import routes from "./routes";
+
+import { router } from "./routes";
+
 const app = express();
 
-app.use(express.json());
 app.use(cors());
-app.use(routes.router);
+app.use(express.json());
 
-const PORT = process.env.PORT! || 3000;
+app.get("/health", (_req, res) => {
+    return res.status(200).json({
+        status: "online",
+        application: "MoneyFlow API",
+    });
+});
+
+app.use(router);
+
+const PORT = Number(process.env.PORT) || 3333;
 
 app.listen(PORT, () => {
-    console.log("Servidor rodando na Porta " + PORT);
+    console.log(`MoneyFlow API rodando na porta ${PORT}`);
 });
